@@ -33,3 +33,14 @@ def test_puntuacion_valida_rango():
 
     with pytest.raises(ValidationError):
         Puntuacion(puntuacion=150, motivos=[], aptitudes_coincidentes=[])
+
+
+def test_perfil_lee_todos_los_campos_en_minusculas(tmp_path):
+    ruta = tmp_path / "p.toml"
+    ruta.write_text(
+        '[perfil]\nnombre="Ana"\nnivel="junior"\naptitudes=["Python"]\naprendibles=["Flask"]\n'
+        'dificiles=["Rust"]\npalabras_excluidas=["Senior"]\nzonas_validas=["LATAM"]\nresumen="Hola"\n',
+        encoding="utf-8")
+    assert Perfil.desde_toml(ruta) == Perfil(
+        nombre="Ana", nivel="junior", aptitudes=("python",), aprendibles=("flask",), dificiles=("rust",),
+        palabras_excluidas=("senior",), zonas_validas=("latam",), resumen="Hola")

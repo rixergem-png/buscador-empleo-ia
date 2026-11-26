@@ -1,6 +1,6 @@
 # Buscador de empleo con IA
 
-![tests](https://github.com/rixergem-png/buscador-empleo-ia/actions/workflows/ci.yml/badge.svg)
+![tests](https://github.com/rixergem-png/buscador-empleo-ia/actions/workflows/ci.yml/badge.svg) ![coverage](https://img.shields.io/badge/coverage-99%25-brightgreen) ![mutation](https://img.shields.io/badge/mutation_score-80%25-yellowgreen)
 
 > **EN:** A CLI that fetches remote job offers and ranks them against your profile — with transparent rules (free, offline) or with Claude (structured JSON output). Sends the best matches to Telegram.
 
@@ -47,6 +47,18 @@ flowchart LR
 | Título senior / lead | −20 (no se descarta: si el encaje es alto, puede seguir apareciendo) |
 | Exige residir en una zona no válida | −25 |
 
+## Calidad medida
+
+| Medida | Valor | Cómo reproducirlo |
+|---|---|---|
+| Tests | 45, sin red ni API (dobles de prueba para Remotive, Telegram y Claude) | `pytest -q` |
+| Cobertura | 99 %, el CI falla por debajo del 90 % | `pytest --cov` |
+| Mutation testing | 458/573 mutantes detectados (80 %) | `mutmut run && mutmut results` |
+
+**Qué encontró el mutation testing.** Con los primeros tests (que comprobaban umbrales como "senior < 30") sobrevivía el 42 % de los mutantes, entre ellos algunos graves: **invertir una regla** (sumar 20 por senior en vez de restarlos, o penalizar las zonas *válidas*) no rompía ningún test. Los tests de `tests/test_reglas_exactas.py` fijan ahora cada fila de la tabla de criterios con su valor exacto, y también salieron tres bordes que nadie probaba (`--minimo` inclusivo, el tope exacto de 30 llamadas a la IA y que ese tope solo aplique con `--ia`).
+
+**Lo que sigue sin detectarse (115):** revisados por muestreo, son textos de ayuda de la CLI, el texto del prompt, el *User-Agent* y los *timeouts* de red: cambios que no alteran un comportamiento comprobable sin red.
+
 ## Uso
 
 ```bash
@@ -70,7 +82,7 @@ src/buscador_empleo/
   puntuador.py    reglas y Claude, misma interfaz
   notificador.py  consola y Telegram
   cli.py          argumentos y orquestación
-tests/            pytest (12 tests), CI en GitHub Actions
+tests/            pytest (45 tests), cobertura ≥ 90 % y CI en GitHub Actions
 ```
 
 ## Próximos pasos
