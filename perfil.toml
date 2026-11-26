@@ -1,0 +1,14 @@
+# Tu perfil. Edítalo y vuelve a ejecutar el buscador.
+[perfil]
+nombre = "Jared Meneses"
+nivel = "junior"
+aptitudes = ["python", "n8n", "automation", "llm", "openai", "anthropic", "postgresql", "gitlab", "api", "linux", "documentation"]
+# Cosas sencillas que podrías aprender rápido porque encajan con lo que sabes (+5 c/u).
+aprendibles = ["zapier", "make", "flask", "fastapi", "django", "sql", "mysql", "sqlite", "docker", "git", "github", "bash", "json", "rest", "markdown", "html", "css", "javascript", "google sheets", "excel", "support", "airtable", "webhooks"]
+# Cosas claramente difíciles para tu nivel actual (-5 c/u). Quítalas a medida que las aprendas.
+dificiles = ["kubernetes", "rust", "c++", "scala", "golang", "machine learning", "ml", "deep learning", "distributed systems", "terraform", "ios", "android"]
+# Si el título contiene alguna de estas palabras, la oferta no encaja.
+palabras_excluidas = ["senior", "sr.", "lead", "principal", "staff", "head of", "director"]
+# Zonas de "candidate_required_location" desde las que se puede trabajar viviendo en Colombia.
+zonas_validas = ["ocaña", "worldwide", "anywhere", "latam", "latin america", "americas", "colombia", "south america"]
+resumen = "Junior en automatización con IA: flujos n8n, integración de LLM por API y Python. Busca primer empleo remoto."
